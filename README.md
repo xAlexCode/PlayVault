@@ -36,13 +36,14 @@ npm run dev
 - The handle is set in one place, in `config`, so it can be changed easily.
 
 ## Endpoints
-| Method  | URL                  | What it does        |
-| ------ | --------------------- | ------------------- |
-| GET    | /games?status=playing | All games or status |
-| GET    | /game/:id             | One game            |
-| POST   | /games/new            | Create a new game   |
-| PATCH  | /games/:id/edit       | Update existing game|
-| DELETE | /api/users/:id        | Delete a game       |
+| Method | URL                   | What it does             |
+| ------ | --------------------- | ------------------------ |
+| GET    | /games                | All games                |
+| GET    | /games?status=playing | Games filtered by status |
+| GET    | /games/:id            | One game                 |
+| POST   | /games                | Create a new game        |
+| PATCH  | /games/:id            | Update an existing game  |
+| DELETE | /games/:id            | Delete a game            |
 
 ### Pages in the app
 
