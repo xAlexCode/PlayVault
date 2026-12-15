@@ -1,4 +1,5 @@
 import type { Status } from '../types'
+import { statusLabels } from '../statusLabel';
 
 type StatusFilterProps = {
     status: Status | null // Which filter is currently selected
@@ -7,11 +8,11 @@ type StatusFilterProps = {
 // buttons are defined once and map create a button for each option.
 const options: { value: Status | null; label: string }[] = [
     //value is whats sended to the page (and API) and the label is what is displayed for users.
-    { value: null, label: 'All' }, 
-    { value: 'want', label: 'Want to Play' },
-    { value: 'playing', label: 'Currently Playing' },
-    { value: 'completed', label: 'Completed' },
-    { value: 'dropped', label: 'Dropped' }
+    { value: null, label: 'All' },
+    { value: 'want', label: statusLabels.want },
+    { value: 'playing', label: statusLabels.playing },
+    { value: 'completed', label: statusLabels.completed },
+    { value: 'dropped', label: statusLabels.dropped }
 ]
 
 export const StatusFilter = ({ status, onChange }: StatusFilterProps) => {
