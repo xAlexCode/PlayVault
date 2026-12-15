@@ -15,6 +15,39 @@ My goal grade is **G** for this assignment.
 
 [Live länk Vercel](https://play-vault-five.vercel.app) 
 
+## E2E tests (playwright)
+
+### Run the tests
+
+```bash
+npx playwright install    # first time only
+npx playwright test       # run all tests
+npx playwright test --ui  # run in UI mode
+```
+
+### Tests
+| File | Flow | What is tested |
+|---|---|---|
+| `add-game.spec.ts` | Add game | A new game is saved and shown in the list |
+| `add-game.spec.ts` | Add game (negative) | A game cannot be saved without a title |
+| `filter-games.spec.ts` | Filter | Filtering by status updates the URL and active button |
+| `view-game.spec.ts` | View game | Detail page shows a readable status |
+| `edit-game.spec.ts` | Edit game | A changed rating is saved and shown |
+
+### Bug found by a test
+`view-game.spec.ts` failed because the detail page showed the raw API value `completed` instead of `Completed`. Fixed by adding `statusLabels` that maps API values to readable labels.
+
+### Quality assurance
+- **ESLint** – catches code errors and keeps the code consistent
+- **GitHub Actions** – runs ESLint and all tests on every pull request to `main`
+
+### Use of AI in this part off assignment
+I used Claude in two ways:
+- **Finding a bug:** Claude reviewed the code and pointed out that the status was shown as the raw API value (`completed`) instead of a readable label. Claude also suggested the fix: a `statusLabels` object that maps API values to readable labels.
+- **Generating a test:** Claude wrote the test for the "View game" flow. It passed even though the bug existed, because `getByText` is case-insensitive by default. I added `{ exact: true }` so the test actually catches the bug.
+
+A green test doesn't always test what you think it does.
+
 ## technologies
 - **React** and **TypeScript** via **Vite**
 - **CSS**: styling
