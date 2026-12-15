@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { API_URL } from '../../config'
 import type { Game } from '../types'
 import { Link, useNavigate, useParams} from 'react-router'
+import { statusLabels } from '../statusLabel'
 
 
 const GameDetailPage = () => {
@@ -74,7 +75,7 @@ const GameDetailPage = () => {
                 <img src={game.coverUrl} alt={game.title} />
                 <div>
                 <p>Platform: {game.platform}</p>
-                <p>Status: {game.status}</p>
+                <p>Status: {statusLabels[game.status]}</p>
                 <p>Rating: {game.rating ?? 'No rating'}</p>
                 <p>Notes: {game.notes}</p>
                 </div>
