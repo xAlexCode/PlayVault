@@ -48,7 +48,9 @@ I used Claude in two ways:
 
 A green test doesn't always test what you think it does.
 
-## technologies
+# Continuing the description of PlayVault
+
+## Technologies
 - **React** and **TypeScript** via **Vite**
 - **CSS**: styling
 - **ESLint**: codequality
