@@ -1,4 +1,4 @@
-// Enhetstester, där funktionerna testas isolerat
+// Enhetstester, där funktionerna testas isolerat och inget mockas just här
 import { describe, test, expect } from 'vitest'
 import { buildGamesUrl, isTitleValid } from '../../utils/games'
 import { API_URL } from '../../../config'
