@@ -9,5 +9,5 @@ export function buildGamesUrl(status: Status | null): string {
 
 // Kontrollerar att en titel är giltlig innan ett spel sparas
 export function isTitleValid(title: string): boolean {
-  return title.length > 0
+  return title.trim().length > 0 // la till .trim() för att ta bort mellanslag i början och slutet
 }
