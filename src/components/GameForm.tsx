@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react'
 import type { NewGame, Status } from '../types'
+import { isTitleValid } from '../utils/games'
 
 type GameFormProps = {
     initialValues?: NewGame // optional prefilled initial values for the form, used when editing an existing game
@@ -18,6 +19,7 @@ export const GameForm = ({ initialValues, onSubmit }: GameFormProps) => {
 
     const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
+        if (!isTitleValid(title)) return // stop if the title is not valid, unit test part **
         onSubmit({ title, platform, status, rating, coverUrl, notes }) // Submit the funktion from the page with (createGame) and sends all fields as values
     }
 

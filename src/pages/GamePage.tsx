@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import {API_URL} from '../../config'
 import type { Game, Status } from '../types'
 import { useSearchParams } from 'react-router'
 import GameCard from '../components/GameCard'
 import StatusFilter from '../components/StatusFilter'
-
+import { buildGamesUrl } from '../utils/games'
 
 const GamePage = () => {
   const [games, setGames] = useState<Game[]>([])
@@ -19,7 +18,7 @@ const GamePage = () => {
       setLoading(true) // show loading when switching filters
       setMessage('') // clear any previous messages
       try {
-        const url = status ? `${API_URL}/games?status=${status}` : `${API_URL}/games` //with filter = /games?status=playing, no filter = All games
+        const url = buildGamesUrl(status) // Changed for unit testing **
         const response = await fetch(url)
         const data = await response.json()
 
