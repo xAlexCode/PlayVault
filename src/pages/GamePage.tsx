@@ -3,7 +3,7 @@ import type { Game, Status } from '../types'
 import { useSearchParams } from 'react-router'
 import GameCard from '../components/GameCard'
 import StatusFilter from '../components/StatusFilter'
-import { buildGamesUrl } from '../utils/games'
+import { getGames } from '../utils/games'
 
 const GamePage = () => {
   const [games, setGames] = useState<Game[]>([])
@@ -13,22 +13,14 @@ const GamePage = () => {
   const status = searchParams.get('status') as Status | null // null, no filter (All)
 
   useEffect(() => { 
-    const fetchGames = async () => {
-      //console.log('Fetching games...')
+     const fetchGames = async () => {
       setLoading(true) // show loading when switching filters
       setMessage('') // clear any previous messages
       try {
-        const url = buildGamesUrl(status) // Changed for unit testing **
-        const response = await fetch(url)
-        const data = await response.json()
-
-        if (!response.ok) {
-          setMessage(data.message)
-          return
-        }
+        const data = await getGames(status) // fetches games with or without filter, extracted for testing
         setGames(data)
       } catch {
-        setMessage('Could not reach the API. Is it running?')
+        setMessage('Could not load games. Is the API running?')
       } finally {
         setLoading(false)
       }

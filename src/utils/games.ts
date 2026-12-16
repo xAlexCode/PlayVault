@@ -11,3 +11,13 @@ export function buildGamesUrl(status: Status | null): string {
 export function isTitleValid(title: string): boolean {
   return title.trim().length > 0 // la till .trim() för att ta bort mellanslag i början och slutet
 }
+
+// Hämtar spel från apiet med eller utan statusfilter, samt kastar ett fel om apit svarar med ett fel
+export async function getGames(status: Status | null) {
+  const response = await fetch(buildGamesUrl(status))
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch games')
+  }
+  return response.json();
+}
